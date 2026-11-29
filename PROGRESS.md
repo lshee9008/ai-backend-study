@@ -14,7 +14,7 @@
 ## 주제 1: PostgreSQL + SQLAlchemy + Docker
 | 단계 | 내용 | 상태 | 날짜 | 메모 |
 |---|---|---|---|---|
-| 1-1 | Docker Compose로 Postgres 띄우고 psql 접속 | 완료 | 2026-11-25 | 5433:5432로 접속 성공(server 16.16). 볼륨 유지 확인은 1-2 시작 때 `SELECT * FROM ping;`으로 |
+| 1-1 | Docker Compose로 Postgres 띄우고 psql 접속 | 완료 | 2026-11-25 | 5433:5432로 접속 성공(server 16.16). 볼륨 유지 실험은 아직 안 함(2026-11-29 확인: ping 테이블이 만들어진 적 없음). 1-2 테이블로 다시 실험 |
 | 1-2 | ERD 설계 + 테이블 생성 SQL | 진행 중 | 2026-11-25 | |
 | 1-3 | JOIN·인덱스 실습 (EXPLAIN ANALYZE 전후 비교) | | | |
 | 1-4 | 트랜잭션·격리 수준 실습 | | | |
@@ -36,6 +36,7 @@
   - `server closed the connection unexpectedly`: 호스트 포트는 열렸지만 컨테이너 안에서 그 포트를 아무도 안 받음 (5433:5433)
   - `Connection refused`: 호스트의 그 포트를 아무도 안 열었음 (매핑에 5433 없음)
   - `role "study" does not exist`: 서버엔 붙었지만 엉뚱한 서버(-p 빠져서 로컬 Postgres 5432)
+- 2026-11-29 Docker 엔진 먹통(`unexpected end of JSON input`, `EOF`): 디스크 99%(여유 10GB) + 11/26 재시작 중 엔진이 stopping에서 멈춤. 앱 Quit 후에도 com.docker.backend가 남아 있었음 → 디스크 31GB 확보, pkill 후 재실행으로 해결. 확인 순서: docker info → df -h → 로그 → pgrep
 - 2026-11-25 경고 없이 접속: `docker compose exec db psql -U study -d study`
 
 ## 진행 방식 메모
