@@ -4,6 +4,7 @@ PostgreSQL의 기존 테이블 구조와 일치해야 한다.
 """
 
 from datetime import datetime
+from sqlalchemy import Text
 
 from sqlalchemy import (
     BigInteger,
@@ -88,4 +89,9 @@ class Document(Base):
         nullable=False,
         server_default=func.now(),
         onupdate=func.now(),
+    )
+    
+    description: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
     )
